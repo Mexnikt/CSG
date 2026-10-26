@@ -1,0 +1,68 @@
+Comprehensive Strategy Game
+
+
+Setting:
+
+Somewhere between 1955-1980. Magic is real. Alternative history. 
+
+
+Objectives:
+
+Create a top-down, turn and grid-based, multiplayer strategy 3D card game. (Like WoT Generals)
+
+
+Must have:
+
+All of the objectives
+
+2. Module script infrastructure
+
+3. View-Model Separation:
+	What it is: Separating the underlying data grid (a 2D/3D array or graph coordinate system) from the 3D low-poly game objects 	rendered in the scene.
+	Why I need it in 3D: Your game state logic should never query Unity/Unreal transform components to check if a tile is occupied. 	The logical grid treats coordinates simply as (x, y) data cells containing state integers (e.g., OccupiedByUnitId: 104, CoverType: 	Ridge). The 3D low-poly tiles, terrain meshes, and tank models simply "listen" to the logical grid and update their position, 	rotation, or animations accordingly. This makes netcode, AI pathfinding, and rule validation instantaneous and bug-free.
+
+4. The Animation Sequencer & Command Queue Pattern
+
+    What it is: Decoupling instant logical resolution from visual execution through a sequenced timeline queue.
+    Why I need it in 3D: In 2D card games, things happen instantly. In a 3D low-poly tactical game like WoT Generals, when a card is 	played, a sequence of events unfolds:
+        The card flies from the hand to the center screen.
+        A low-poly tank spawns or fires on a grid tile.
+        The turret smoothly rotates toward the target.
+        A low-poly projectile arc travels across the board.
+        Impact effects and floating damage numbers trigger.
+    	If my code doesn't use an Animation Sequencer, these actions will fire simultaneously and look broken. The state machine must push 	these actions into a queue and wait for each 3D animation callback to finish before unlocking the player's input for the next 	phase.
+
+5. Object Pooling Pattern
+
+    What it is: Pre-instantiating a fixed pool of reusable objects (low-poly tank models, projectile meshes, explosion particle 	effects, grid highlight markers) rather than constantly spawning and destroying them.
+    Why I need it in 3D: Even though low-poly art style is performance-friendly, multiplayer games with heavy card cycling, rapid 	unit spawning, and constant projectile tracking will suffer from garbage collection spikes and frame stutter if you instantiate 	GameObjects dynamically on the fly. Pooling ensures your 60+ FPS stays buttery smooth during chaotic turn resolutions.
+
+6. Input Mediator & Raycast Routing Pattern
+
+    What it is: A centralized controller that translates 2D screen input (mouse cursor or mobile touch) into 3D world coordinates and 	validates them against game rules.
+    Why I need it in 3D: When a player clicks and drags a card from their bottom hand UI, you need a pattern that handles three 	distinct phases:
+        Phase 1 (2D UI): Tracking the card's drag position across the screen canvas.
+        Phase 2 (3D Raycast): Projecting a ray from the camera onto the 3D low-poly board's physics colliders to detect which grid tile 	the mouse is currently hovering over.
+        Phase 3 (Rule Validation): Asking the grid model, "Is this tile within range and valid for this card type?" and updating the low-	poly tile's shader (e.g., turning it green for valid, red for invalid).
+
+
+Could have:
+
+Card classes ( D, C, B, A, S )
+Progression system
+Shop system
+Sides system
+Medium graphics for low poly
+
+
+Notes to myself:
+
+Do not try to make everything perfect!
+
+Github token:
+
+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
+
+
+
+
