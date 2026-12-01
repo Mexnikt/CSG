@@ -21,3 +21,10 @@ AudioImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 324429
+  packageName: The Complete UI Sound Effects Library
+  packageVersion: 1.0.1
+  assetPath: Assets/CelerisLab/CompleteUISFX/basic_interactions_and_navigation/buttons/metallic_button/metallic_button_07.wav
+  uploadId: 792348

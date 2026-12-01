@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d40995c5e74207345add1477f60546ff, type: 3}
+  m_Name: HeavyTank
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Heavy tank
+  cardClass: 1
+  cardType: 1
+  pointCost: 10
+  artwork: {fileID: 21300000, guid: cbe6bd51817351848a2961164a3ddba1, type: 3}
+  description: A wall of steel. Not very maneuverable. Has a big gun.
+  spawnRestriction: 0
+  isAutoTargeting: 1
+  mobilityType: 0
+  canTarget: 1
+  health: 12
+  attackDamage: 8
+  sightRange: 3
+  attackRange: 3
+  movementRange: 1
+  turnsToAttack: 2
+  turnsToMove: 1
+  defence: 6
+  spawnPrefab: {fileID: 0}
